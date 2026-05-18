@@ -1,0 +1,14 @@
+{
+  "name": "tovr-skills",
+  "owner": {
+    "name": "TOVR",
+    "url": "https://tovr.eu"
+  },
+  "plugins": [
+    {
+      "name": "nova-mcp",
+      "source": ".",
+      "description": "Freight intelligence tools for European road transport — fleet management, load search, and offer workflows via TOVR Nova MCP"
+    }
+  ]
+}

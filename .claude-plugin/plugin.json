@@ -1,0 +1,9 @@
+{
+  "name": "nova-mcp",
+  "description": "Claude Code skills for TOVR Nova MCP — freight intelligence tools for European road transport carriers",
+  "version": "0.1.0",
+  "author": {
+    "name": "TOVR",
+    "url": "https://tovr.eu"
+  }
+}
