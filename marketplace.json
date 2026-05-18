@@ -6,9 +6,9 @@
   },
   "plugins": [
     {
-      "name": "nova-mcp",
+      "name": "tovr",
       "source": ".",
-      "description": "Freight intelligence tools for European road transport — fleet management, load search, and offer workflows via TOVR Nova MCP"
+      "description": "Freight intelligence tools for European road transport — fleet management, load search, and offer workflows via TOVR MCP"
     }
   ]
 }

@@ -1,11 +1,11 @@
 ---
-description: "TOVR Nova MCP — freight intelligence for European road transport. Use when working with fleet management, load searching, shipment matching, or carrier offer workflows against the TOVR platform."
+description: "TOVR MCP — freight intelligence for European road transport. Use when working with fleet management, load searching, shipment matching, or carrier offer workflows against the TOVR platform."
 user-invocable: true
 ---
 
-# TOVR Nova MCP
+# TOVR MCP
 
-Nova MCP is a Model Context Protocol server for European road freight carriers. It connects AI assistants to TOVR's freight intelligence platform — fleet tracking, load discovery, shipment matching, and booking workflows.
+TOVR's Model Context Protocol server for European road freight carriers. It connects AI assistants to TOVR's freight intelligence platform — fleet tracking, load discovery, shipment matching, and booking workflows.
 
 **Server URL:** `https://mcp.tovr.eu`
 

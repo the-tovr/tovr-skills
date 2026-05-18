@@ -1,6 +1,6 @@
 # Setup Guide
 
-How to connect to TOVR Nova MCP.
+How to connect to the TOVR MCP server.
 
 ## Authentication Methods
 

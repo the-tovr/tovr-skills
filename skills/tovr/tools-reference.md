@@ -1,6 +1,6 @@
 # Tools Reference
 
-Complete parameter schemas for all Nova MCP tools.
+Complete parameter schemas for all TOVR MCP tools.
 
 ---
 

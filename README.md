@@ -9,16 +9,16 @@ Add the marketplace:
 /plugin marketplace add the-tovr/tovr-skills
 ```
 
-Install the Nova MCP skill:
+Install the TOVR skill:
 ```
-/plugin install nova-mcp@tovr-skills
+/plugin install tovr@tovr-skills
 ```
 
 ## Available Skills
 
-### nova-mcp
+### tovr
 
-Freight intelligence for European road transport carriers. Covers fleet management, load search, shipment matching, and booking workflows via the TOVR Nova MCP server.
+Freight intelligence for European road transport carriers. Covers fleet management, load search, shipment matching, and booking workflows via the TOVR MCP server.
 
 **Tools:** Fleet status, vehicle info, location search, load matching, availability reporting, offer requests, and win confirmation.
 
@@ -26,7 +26,7 @@ Freight intelligence for European road transport carriers. Covers fleet manageme
 
 **Server:** `https://mcp.tovr.eu`
 
-See [skills/nova-mcp/SKILL.md](skills/nova-mcp/SKILL.md) for full documentation.
+See [skills/tovr/SKILL.md](skills/tovr/SKILL.md) for full documentation.
 
 ## License
 
