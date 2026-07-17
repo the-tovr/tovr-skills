@@ -1,0 +1,137 @@
+<!--
+  TOVR Artifact starter — on-brand, theme-aware, monochrome.
+  Copy this into your Artifact file and build on it. The Artifact tool wraps
+  content in <!doctype>/<head>/<body>, so this file is body-content only
+  (a <style> block + markup) — do NOT add doctype/html/head/body tags.
+
+  NOTE ON FONTS: Artifacts run under a strict CSP that blocks external fonts,
+  so Geist cannot be network-loaded here. We use the system-sans/mono stack;
+  the monochrome palette + tight tracking keep the TOVR feel. (Production code
+  gets real Geist via next/font — this constraint is Artifact-only.)
+
+  Tokens mirror apps/web/app/[locale]/globals.css (zero-chroma OKLCH grayscale;
+  only success/warning/destructive carry hue). Source of truth is globals.css.
+-->
+<style>
+  :root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0 0 0);
+    --muted: oklch(0.9851 0 0);
+    --muted-foreground: oklch(0.5103 0 0);
+    --border: oklch(0.937 0 0);
+    --ring: oklch(0 0 0);
+    --success: oklch(0.59 0.13 152);
+    --warning: oklch(0.72 0.16 75);
+    --destructive: oklch(0.596 0.2446 29.2339);
+    --radius: 0.375rem;
+    --tracking: -0.02em;
+    --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: oklch(0 0 0);
+      --foreground: oklch(1 0 0);
+      --muted: oklch(0.1776 0 0);
+      --muted-foreground: oklch(0.7058 0 0);
+      --border: oklch(0.3211 0 0);
+      --ring: oklch(1 0 0);
+      --success: oklch(0.65 0.14 152);
+      --warning: oklch(0.78 0.16 75);
+      --destructive: oklch(0.628 0.2577 29.2339);
+    }
+  }
+  /* Viewer theme toggle stamps data-theme on :root — it must win both ways. */
+  :root[data-theme="light"] {
+    --background: oklch(1 0 0); --foreground: oklch(0 0 0);
+    --muted: oklch(0.9851 0 0); --muted-foreground: oklch(0.5103 0 0);
+    --border: oklch(0.937 0 0); --ring: oklch(0 0 0);
+    --success: oklch(0.59 0.13 152); --warning: oklch(0.72 0.16 75); --destructive: oklch(0.596 0.2446 29.2339);
+  }
+  :root[data-theme="dark"] {
+    --background: oklch(0 0 0); --foreground: oklch(1 0 0);
+    --muted: oklch(0.1776 0 0); --muted-foreground: oklch(0.7058 0 0);
+    --border: oklch(0.3211 0 0); --ring: oklch(1 0 0);
+    --success: oklch(0.65 0.14 152); --warning: oklch(0.78 0.16 75); --destructive: oklch(0.628 0.2577 29.2339);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--background); color: var(--foreground);
+    font-family: var(--font-sans); letter-spacing: var(--tracking);
+    -webkit-font-smoothing: antialiased;
+  }
+  .tovr-container { max-width: 1180px; margin: 0 auto; padding: 32px 24px; }
+  .tovr-eyebrow {
+    font-family: var(--font-mono); text-transform: uppercase;
+    font-size: 10.5px; letter-spacing: 0.16em; color: var(--muted-foreground);
+    font-weight: 500; margin: 0 0 8px;
+  }
+  h1.tovr-h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 24px; }
+  h2.tovr-h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+
+  /* Panel — prefer this over a card */
+  .tovr-panel { border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); }
+  .tovr-panel__header { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .tovr-panel__body { padding: 16px; }
+
+  /* Stat grid — prefer this over a grid of cards for KPIs */
+  .tovr-statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .tovr-stat { background: var(--background); padding: 16px; }
+  .tovr-stat__label { font-size: 12px; color: var(--muted-foreground); margin: 0 0 6px; }
+  .tovr-stat__value { font-family: var(--font-mono); font-weight: 500; font-size: 22px; letter-spacing: -0.03em; margin: 0; }
+
+  /* Semantic pills — hue = meaning only; tint via color-mix (the CSS analog of bg-success/10) */
+  .tovr-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 999px; border: 1px solid; }
+  .tovr-pill--success { color: var(--success); border-color: color-mix(in oklch, var(--success) 30%, transparent); background: color-mix(in oklch, var(--success) 10%, transparent); }
+  .tovr-pill--warning { color: var(--warning); border-color: color-mix(in oklch, var(--warning) 30%, transparent); background: color-mix(in oklch, var(--warning) 10%, transparent); }
+  .tovr-pill--destructive { color: var(--destructive); border-color: color-mix(in oklch, var(--destructive) 30%, transparent); background: color-mix(in oklch, var(--destructive) 10%, transparent); }
+  .tovr-pill--neutral { color: var(--muted-foreground); border-color: var(--border); }
+
+  .tovr-btn { font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: var(--tracking); padding: 8px 14px; border-radius: var(--radius); border: 1px solid var(--foreground); background: var(--foreground); color: var(--background); cursor: pointer; }
+  .tovr-btn--ghost { background: transparent; color: var(--foreground); border-color: var(--border); }
+
+  /* Wide content (tables/diagrams) must scroll inside their own container. */
+  .tovr-scroll-x { overflow-x: auto; }
+
+  .tovr-grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 720px) { .tovr-grid-2 { grid-template-columns: 2fr 1fr; } }
+</style>
+
+<div class="tovr-container">
+  <p class="tovr-eyebrow">Freight Chain</p>
+  <h1 class="tovr-h1">Rotterdam → Munich → Milan</h1>
+
+  <div class="tovr-statgrid" style="margin-bottom:24px">
+    <div class="tovr-stat"><p class="tovr-stat__label">Total distance</p><p class="tovr-stat__value">1,486 km</p></div>
+    <div class="tovr-stat"><p class="tovr-stat__label">Est. margin</p><p class="tovr-stat__value">€342</p></div>
+    <div class="tovr-stat"><p class="tovr-stat__label">Deadhead</p><p class="tovr-stat__value">112 km</p></div>
+    <div class="tovr-stat"><p class="tovr-stat__label">Legs</p><p class="tovr-stat__value">3</p></div>
+  </div>
+
+  <div class="tovr-grid-2">
+    <section class="tovr-panel">
+      <header class="tovr-panel__header">
+        <h2 class="tovr-h2">Legs</h2>
+        <span class="tovr-pill tovr-pill--success">On plan</span>
+      </header>
+      <div class="tovr-panel__body">
+        <p style="color:var(--muted-foreground); font-size:13px; margin:0">Replace this with your surface. Compose from ds/Panel, ds/Stat, ds/Container in production.</p>
+      </div>
+    </section>
+    <aside class="tovr-panel">
+      <header class="tovr-panel__header"><h2 class="tovr-h2">Status</h2></header>
+      <div class="tovr-panel__body" style="display:flex; flex-wrap:wrap; gap:8px">
+        <span class="tovr-pill tovr-pill--success">Matched</span>
+        <span class="tovr-pill tovr-pill--warning">Awaiting confirm</span>
+        <span class="tovr-pill tovr-pill--destructive">Cabotage risk</span>
+        <span class="tovr-pill tovr-pill--neutral">Draft</span>
+      </div>
+    </aside>
+  </div>
+
+  <div style="margin-top:24px; display:flex; gap:8px">
+    <button class="tovr-btn">Confirm win</button>
+    <button class="tovr-btn tovr-btn--ghost">View details</button>
+  </div>
+</div>
