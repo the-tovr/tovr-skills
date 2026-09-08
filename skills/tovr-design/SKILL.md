@@ -1,6 +1,6 @@
 ---
 name: tovr-design
-description: Use this skill to design and build on-brand TOVR interfaces, design artifacts, and UI — for production code in the monorepo or throwaway prototypes/mocks/slides. TOVR's system is strictly monochrome (zero-chroma OKLCH grayscale; the only hues are success/warning/destructive), Geist / Geist Mono, tight negative tracking, hairline borders. The living source of truth is the codebase (apps/web/app/[locale]/globals.css + apps/web/components/ds/); this skill encodes the rules and points at it so it never drifts.
+description: Use this skill BEFORE writing or changing any UI in the TOVR monorepo — a page, tab, panel, table, dialog, sheet, filter, badge, empty state — as well as for design artifacts, mocks, prototypes and slides. It applies to ordinary feature work that never says the word design ("add a page", "show X on Y", "a table of", "a settings section", "a status pill"), which is when it is most often skipped and most needed. TOVR's system is strictly monochrome (zero-chroma OKLCH grayscale; the only hues are success/warning/destructive), Geist / Geist Mono, tight negative tracking, hairline borders. The living source of truth is the codebase (apps/web/app/[locale]/globals.css + apps/web/components/ds/); this skill encodes the rules and points at it so it never drifts.
 user-invocable: true
 ---
 
