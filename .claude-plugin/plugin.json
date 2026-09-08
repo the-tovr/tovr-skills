@@ -1,7 +1,7 @@
 {
   "name": "tovr",
   "description": "TOVR engineering toolkit for Claude Code — the monochrome design system (tovr-design), the freight-intelligence MCP skill, and a vendored big-task flow (research, wayfinder, grilling, to-spec, to-tickets, implement, code-review, triage) tuned to the TOVR stack.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "TOVR",
     "url": "https://tovr.eu"
